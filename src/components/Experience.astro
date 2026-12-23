@@ -1,76 +1,77 @@
 ---
-import { siteConfig } from "../config";
-const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
+import { hasExperience, siteConfig } from "../config";
+import Education from "./Education.astro";
+import Certifications from "./Certifications.astro";
+import Arrow from "./Arrow.astro";
 ---
 
-{
-  hasExperience && (
-    <section id="experience" class="p-8 sm:p-12 md:p-16 lg:p-24">
+{hasExperience && (
+  <section id="experience" aria-labelledby="experience-heading">
+    <div class="section-grid">
       <div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-16 lg:gap-y-10 items-start">
-          <div class="lg:col-span-12">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900 dark:text-gray-100">
-              Experience
-            </h2>
-            <div
-              class="w-[75px] h-[5px] mt-2 rounded-full accent-bg"
-            />
-          </div>
-
-          <div class="lg:col-span-8 lg:col-start-5">
-            <div class="relative">
-              {siteConfig.experience.map((exp, index) => (
-                <div class="relative mb-12 last:mb-0">
-                  {/* Timeline dot at top of card */}
-                  <div
-                    class="absolute left-1/2 -top-2 w-4 h-4 bg-white dark:bg-[#131C2E] border-2 rounded-full -translate-x-1/2 z-20 transition-all duration-300 accent-dot"
-                  />
-
-                  {/* Connecting line below card */}
-                  {index < siteConfig.experience.length - 1 && (
-                    <div class="absolute left-1/2 bottom-0 w-0.5 h-12 bg-gray-300 -translate-x-1/2 translate-y-full z-10" />
-                  )}
-
-                  {/* Experience card */}
-                  <div class="bg-white dark:bg-[#131C2E] rounded-lg shadow-sm border border-gray-100 dark:border-gray-800 p-4 sm:p-5 md:p-6 hover:shadow-md transition-shadow duration-300">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
-                      <div>
-                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100">
-                          {exp.title}
-                        </h3>
-                        <p
-                          class="text-base sm:text-lg accent-text"
-                        >
-                          {exp.company}
-                        </p>
-                      </div>
-                      <span class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-2 sm:mt-0 sm:text-right shrink-0">
-                        {exp.dateRange}
-                        {exp.location && (
-                          <span class="block sm:mt-0.5">
-                            {exp.location}
-                          </span>
-                        )}
-                      </span>
-                    </div>
-
-                    <ul class="space-y-2">
-                      {exp.bullets.map((bullet) => (
-                        <li class="flex items-start">
-                          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 mr-3 flex-shrink-0" />
-                          <span class="font-sans text-sm sm:text-base text-gray-600 dark:text-gray-400">
-                            {bullet}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <h2 id="experience-heading">Experience</h2>
+        <div class="mt-3 flex flex-wrap gap-x-6 desktop:flex-col desktop:items-start">
+          {siteConfig.education.length > 0 && (
+            <a class="button accent-text" href="#education">Education <Arrow direction="down" /></a>
+          )}
+          {siteConfig.certifications.length > 0 && (
+            <a class="button accent-text" href="#certifications">Certifications <Arrow direction="down" /></a>
+          )}
         </div>
       </div>
-    </section>
-  )
-}
+      <ol>
+        {siteConfig.experience.map((job) => (
+          <li class="job">
+            <h3>{job.company}</h3>
+            <p class="mt-1 text-lg text-copy">{job.title}</p>
+            {job.roles.map((role) => (
+              <div class="mt-5">
+                <p class="meta flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span class="accent-text whitespace-nowrap">{role.dateRange}</span>
+                  <span>{role.location}</span>
+                </p>
+                <p class="mt-2 max-w-[68ch] leading-relaxed text-copy sm:text-lg">
+                  {role.summary}
+                </p>
+              </div>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <Education />
+    <Certifications />
+  </section>
+)}
+
+<style>
+  .job {
+    position: relative;
+    margin-left: 0.5rem;
+    padding-left: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .job:not(:last-child) {
+    padding-bottom: 2.5rem;
+  }
+
+  .job:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 0.875rem;
+    left: 0;
+    height: 100%;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .job::after {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: -0.34375rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+</style>

@@ -1,75 +1,178 @@
 @import "tailwindcss";
 
-/* Manual dark-mode toggle (class-based) instead of media-query only,
-   so the header button can override the system preference. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Plex Mono is the site's voice: headings, labels, dates and chips. Long-form
-   text uses Plex Sans (font-sans), which reads more easily over whole
-   paragraphs. Both are self-hosted by src/components/Fonts.astro. */
 @theme {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-    monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --breakpoint-desktop: 52rem;
+  --color-paper: #fcfbf7;
+  --color-ink: #101f31;
+  --color-copy: #42526a;
+  --color-muted: #536076;
+  --color-line: #dcdedc;
+  --color-surface: #ffffff;
+  --color-feature: #101e30;
 }
 
-body {
-  font-family: var(--font-mono);
-}
+@layer base {
+  :root {
+    --header-height: 4.25rem;
+    --halo: #f5d7ad;
+    --dots: #c6c5bc;
+    scroll-padding-top: var(--header-height);
+  }
 
-/* Visitors who ask for less motion get instant state changes instead of
-   animated ones: card and button lifts, the header fade, theme colour fades.
-   The hero fade-in is switched off in Hero.astro. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    transition-duration: 0.01ms !important;
+  .dark {
+    color-scheme: dark;
+    --color-paper: #0b1120;
+    --color-ink: #f2f5f9;
+    --color-copy: #c1cadb;
+    --color-muted: #b6c2d6;
+    --color-line: #2a3447;
+    --color-surface: #111c2e;
+    --color-feature: #152337;
+    --halo: #402c1a;
+    --dots: #485470;
+  }
+
+  @media (min-width: 52rem) and (min-height: 49rem) {
+    :root {
+      --header-height: 5rem;
+    }
+  }
+
+  @media (max-height: 28rem) {
+    :root {
+      --header-height: 3.5rem;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+    letter-spacing: -0.035em;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 10.5vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.047em;
+  }
+
+  @media (min-width: 52rem) {
+    h1 {
+      font-size: clamp(3.125rem, 5.96vw, 5.375rem);
+      letter-spacing: -0.057em;
+      line-height: 0.99;
+    }
+  }
+
+  h2 {
+    font-size: clamp(2.125rem, 3.4vw, 3rem);
+  }
+
+  h3 {
+    font-size: clamp(1.375rem, 2.1vw, 1.75rem);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a, button {
+    text-underline-offset: 0.25em;
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      transition: none !important;
+    }
   }
 }
 
-/* The accent lives in CSS variables rather than inline styles so it can flip
-   in dark mode. Values are injected from src/config.ts by the page head. */
+@layer components {
+  .site-width {
+    width: min(88%, 74rem);
+    margin-inline: auto;
+  }
 
-.hero-gradient {
-  background: radial-gradient(
-    ellipse 800px 1200px at 0% 0%,
-    color-mix(in srgb, var(--accent) 25%, transparent) 0%,
-    color-mix(in srgb, var(--accent) 15%, transparent) 20%,
-    color-mix(in srgb, var(--accent) 6%, transparent) 40%,
-    color-mix(in srgb, var(--page-bg) 70%, transparent) 70%,
-    color-mix(in srgb, var(--page-bg) 90%, transparent) 90%,
-    var(--page-bg) 100%
-  );
-}
+  .skip-link:not(:focus) {
+    @apply sr-only;
+  }
 
-.accent-text {
-  color: var(--accent-text);
-}
+  .skip-link:focus {
+    @apply fixed top-3 left-3 z-50;
+  }
 
-.accent-bg {
-  background-color: var(--accent);
-}
+  .icon-button {
+    @apply grid size-11 shrink-0 place-items-center rounded-full;
+  }
 
-.accent-fill {
-  fill: var(--accent);
-}
+  .icon-button:hover {
+    @apply bg-ink/5;
+    color: var(--accent-text);
+  }
 
-.accent-btn {
-  background-color: var(--accent-text);
-  color: #ffffff;
-}
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 font-bold leading-tight;
+  }
 
-.dark .accent-btn {
-  /* Light amber needs dark text on top to stay readable. */
-  color: #1c1206;
-}
+  .button:not(.primary):hover,
+  .text-link {
+    text-decoration: underline;
+  }
 
-.hover-accent:hover {
-  color: var(--accent-text);
-}
+  .text-link:hover {
+    color: var(--accent-text);
+  }
 
-.accent-dot {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  .primary {
+    @apply rounded-[9px] px-4 py-3 sm:px-5;
+    background-color: var(--accent-text);
+    color: var(--color-paper);
+  }
+
+  .primary:hover {
+    background-color: color-mix(in srgb, var(--accent-text) 86%, var(--color-ink));
+  }
+
+  .accent-text {
+    color: var(--accent-text);
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 font-mono text-xs font-medium tracking-widest uppercase;
+    color: var(--accent-text);
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-0.5 w-7 bg-current;
+  }
+
+  .section-grid {
+    @apply grid items-start gap-7 border-t border-line py-12 desktop:grid-cols-[1fr_2fr] desktop:gap-12 desktop:py-18;
+  }
+
+  .meta {
+    @apply font-mono text-sm font-medium text-muted;
+  }
 }

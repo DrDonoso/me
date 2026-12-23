@@ -1,0 +1,48 @@
+---
+import Header from "../components/Header.astro";
+import Fonts from "../components/Fonts.astro";
+import { siteConfig } from "../config";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+}
+---
+
+<html lang="en" class="motion-safe:scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content={siteConfig.accentColor} />
+    <title>{Astro.props.title}</title>
+    <Fonts />
+    <slot name="head" />
+
+    {/* Apply the saved theme before the first paint. */}
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("theme");
+        const dark = stored === "dark" ||
+          (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+    <style
+      is:global
+      set:html={`
+        :root { --accent: ${siteConfig.accentColor}; --accent-text: ${siteConfig.accentTextColor}; }
+        .dark { --accent: ${siteConfig.dark.accentColor}; --accent-text: ${siteConfig.dark.accentTextColor}; }
+      `}
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link button primary">Skip to content</a>
+    <Header />
+    <main id="main" class="site-width" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

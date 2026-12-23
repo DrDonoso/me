@@ -1,23 +1,25 @@
 export const siteConfig = {
   name: "David Rodríguez Donoso",
+  handle: "drdonoso",
   title: "Cloud & DevOps Consultant",
   company: "Microsoft",
   companyUrl: "https://www.microsoft.com",
+  city: "Barcelona",
+  intro:
+    "I build cloud platforms for engineering teams and self‑hosted tools for everyday life.",
   description:
     "Portfolio of David Rodríguez Donoso — Cloud & DevOps Consultant at Microsoft, based in Barcelona.",
   accentColor: "#D97706",
-  // Darker shade for small text (company, school, project number) so it clears
-  // WCAG AA 4.5:1 on white. The vivid accentColor above is only used for large
-  // text and decorative elements, where 3:1 is enough.
+  // Use the darker shade for text and buttons on the light background.
   accentTextColor: "#B45309",
-  // Dark mode inverts the relationship: on a near-black surface the light-mode
-  // text shade only reaches 3.75:1, so both tokens move lighter.
   dark: {
-    accentColor: "#F59E0B", // 8.77:1 on #0B1120
-    accentTextColor: "#FBBF24", // 11.28:1 on #0B1120
+    accentColor: "#F59E0B",
+    accentTextColor: "#FBBF24",
   },
   photo: "/profile.webp",
   photoFallback: "/profile.jpg",
+  photoAlt: "A dog looking at a laptop",
+  photoCaption: "My pair programmer",
   social: {
     email: "hello@drdonoso.com",
     linkedin: "https://www.linkedin.com/in/drdonoso",
@@ -31,128 +33,119 @@ export const siteConfig = {
   contact: {
     heading: "Let's talk",
     text: "Got an interesting problem, a project in mind, or just want to say hi? My inbox is open.",
-    location: "Barcelona, Spain",
   },
   aboutMe: [
-    "I'm a Cloud & DevOps Consultant at Microsoft, based in Barcelona. I build and automate the platforms that engineering teams work on every day.",
-    "I've spent the last decade building and shipping backend systems — retail apps serving millions of customers across Europe, credit insurance platforms, data pipelines — mostly on .NET and Azure, with microservices, Kubernetes and CI/CD underneath.",
-    "These days I help enterprise customers get the most out of Azure and GitHub: designing cloud architectures, automating delivery pipelines and building platforms teams actually enjoy working with. Lately that increasingly means AI — RAG pipelines, LLM-powered tooling and agentic workflows, at work and in my own side projects.",
-    "Off the clock I run a homelab on Proxmox, automate the house with Home Assistant, and spend far too much time self-hosting things I could have paid for. Firm believer in open source, and I try to give back to the FOSS ecosystem where I can.",
+    "I've spent the last decade building backend systems, from retail apps to data pipelines. These days I help engineering teams design platforms on Azure, automate releases with GitHub and put AI to work in their development workflows.",
+    "Off the clock I run a Proxmox homelab, automate the house with Home Assistant and spend far too much time self-hosting things I could have paid for. I share what I build as open source.",
   ],
-  skills: [
-    "C#",
-    ".NET",
-    "Python",
-    "TypeScript",
-    "PowerShell",
-    "Azure",
-    "Kubernetes",
-    "Docker",
-    "Helm",
-    "GitHub Actions",
-    "CI/CD",
-    "AI",
-    "LLMs",
-    "RAG",
-    "Microservices",
-    "Cosmos DB",
-    "Linux",
-    "Proxmox",
-    "Home Assistant",
-  ],
+  skills: {
+    "Cloud & delivery": ["Azure", "Kubernetes", "Docker", "Helm", "GitHub Actions", "CI/CD"],
+    Development: ["C#", ".NET", "Python", "TypeScript", "PowerShell", "Microservices"],
+    "AI & data": ["LLMs", "RAG", "Cosmos DB", "PostgreSQL"],
+    Homelab: ["Linux", "Proxmox", "Home Assistant"],
+  },
   projects: [
     {
-      name: "Finlytics",
+      name: "Timelife",
+      featured: true,
       description:
-        "Self-hosted personal finance and investment tracker. Drop in a bank statement PDF and an LLM extracts and categorises every transaction; pluggable connectors pull live portfolio data, with provider tokens encrypted at rest. Ships as a Docker image built and released by CI.",
-      link: "https://github.com/DrDonoso/Finlytics",
-      demo: "https://demo.finlytics.drdonoso.com",
-      skills: ["Python", "FastAPI", "React", "PostgreSQL", "AI"],
+        "Zoom from years to days on a private family timeline of photos, videos and milestones.",
+      preview: "timelife",
+      previewAlt: "Two timelines meet at a shared Halloween milestone in the demo family’s history",
+      link: "https://github.com/DrDonoso/timelife",
+      demo: "https://demo.timelife.lauvid.com",
+      demoNote: "Sample family, no sign-in",
+      skills: ["React", "FastAPI", "PWA"],
     },
     {
       name: "DiskSprawl",
+      featured: true,
       description:
-        "Self-hosted disk usage analyser for local disks and NAS shares. Folders are scanned on their own schedules by du, ncdu, gdu or a built-in engine, throttled so the storage stays responsive, and a treemap shows where the space goes and which folders grew or shrank between scans. Read-only by design, in a single Docker image.",
+        "See what’s filling up your NAS and which folders have grown since your last scan.",
+      preview: "disksprawl",
+      previewAlt: "DiskSprawl’s treemap of space used by series, movies and other media folders",
       link: "https://github.com/DrDonoso/disksprawl",
       demo: "https://demo.disksprawl.drdonoso.com",
-      skills: ["Python", "FastAPI", "React", "TypeScript", "SQLite", "Docker"],
+      demoNote: "Sample data, no sign-in",
+      skills: ["FastAPI", "SQLite", "Docker"],
     },
     {
-      name: "Timelife",
+      name: "Finlytics",
       description:
-        "Private family timeline for children's milestones: photos, videos and notes on a timeline that zooms from years down to days, with a coloured line per child. Invitation-only, with location and device metadata stripped from every upload. Ships as a single Docker image alongside PostgreSQL.",
-      link: "https://github.com/DrDonoso/timelife",
-      demo: "https://demo.timelife.lauvid.com",
-      skills: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "PWA"],
+        "Use AI to categorise transactions from bank statements and track your investments.",
+      preview: "finlytics",
+      previewAlt: "Finlytics comparing monthly income and expenses over six months",
+      link: "https://github.com/DrDonoso/Finlytics",
+      demo: "https://demo.finlytics.drdonoso.com",
+      demoNote: "Demo sign-in provided",
+      skills: ["Python", "LLMs", "PostgreSQL"],
     },
     {
       name: "Juntia",
       description:
-        "Self-hosted portal for a residents' community: transparent shared finances read from bank statement PDFs by a local parser that checks every running balance, plus a Kanban board for repairs, an events calendar, a neighbours directory and contacts. Invitation-only, in English and Spanish.",
+        "Manage shared finances, repairs and events with your neighbours. Try it in Maple Court, a sample community.",
+      preview: "juntia",
+      previewAlt: "Maple Court’s Kanban board for community repairs and improvements",
       link: "https://github.com/DrDonoso/juntia",
       demo: "https://demo.juntia.drdonoso.com",
-      skills: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "PDF parsing"],
+      skills: ["TypeScript", "PostgreSQL", "PDF parsing"],
     },
     {
-      name: "PowershellTerminal",
+      name: "PowerShell Terminal",
       description:
-        "My PowerShell terminal setup, installable with a single bootstrap one-liner: winget tools, PowerShell modules, Chocolatey packages and dotfiles, no cloning required.",
+        "Set up a Windows terminal with my favourite tools, PowerShell modules and dotfiles in one command.",
+      preview: "powershell",
+      previewAlt: "The PowerShell font preview in Windows Terminal settings",
       link: "https://github.com/DrDonoso/PowershellTerminal",
-      skills: ["PowerShell", "Automation", "Dotfiles"],
+      skills: ["PowerShell", "winget", "Dotfiles"],
     },
   ],
   experience: [
     {
       company: "Microsoft",
       title: "Cloud & DevOps Consultant",
-      dateRange: "Nov 2021 - Present",
-      location: "Barcelona, Spain",
-      bullets: [
-        "Consulting for enterprise customers on Azure cloud architecture and DevOps practices.",
-        "Working on AI adoption: RAG pipelines, LLM-powered tooling and agentic workflows.",
-        "Certified in GitHub Advanced Security, Azure DevOps Engineer Expert and Azure Developer Associate.",
+      roles: [
+        {
+          dateRange: "Nov 2021 – Present",
+          location: "Barcelona, Spain",
+          summary:
+            "Designing Azure architectures and delivery pipelines for enterprise teams, and helping them build AI tools with retrieval-augmented generation and agents.",
+        },
       ],
     },
     {
       company: "Plain Concepts",
       title: "Software Development Engineer",
-      dateRange: "May 2020 - Oct 2021",
-      location: "Barcelona, Spain",
-      bullets: [
-        "Built the backend of a credit insurance platform for Axesor.",
-        "Designed microservices on .NET Core with asynchronous messaging via RabbitMQ and MassTransit.",
-        "Deployed and operated the platform on Kubernetes and Azure.",
-      ],
-    },
-    {
-      company: "Plain Concepts",
-      title: "Software Development Engineer",
-      dateRange: "Jun 2019 - May 2020",
-      location: "Frankfurt, Germany",
-      bullets: [
-        "Built an Airflow platform on Kubernetes for Axesor's data pipelines, packaged with Helm.",
-        "Set up observability with Grafana and Prometheus.",
-        "Developed an application hub for Haworth on .NET Core, with integration and performance testing.",
-      ],
-    },
-    {
-      company: "Plain Concepts",
-      title: "Software Development Engineer",
-      dateRange: "Dec 2016 - Jun 2019",
-      location: "Barcelona, Spain",
-      bullets: [
-        "Developed the backend of a retail loyalty app serving millions of customers across Europe.",
-        "Built microservices on .NET Core and Azure using CQRS, Dapper and message brokers.",
-        "Set up CI/CD pipelines, containerisation with Docker and Kubernetes, and monitoring with Application Insights.",
+      roles: [
+        {
+          dateRange: "May 2020 – Oct 2021",
+          location: "Barcelona, Spain",
+          summary:
+            "Built the backend of Axesor’s credit insurance platform with .NET Core and RabbitMQ, running on Kubernetes in Azure.",
+        },
+        {
+          dateRange: "Jun 2019 – May 2020",
+          location: "Frankfurt, Germany",
+          summary:
+            "Built an Airflow platform on Kubernetes for Axesor’s data pipelines and an application hub for Haworth.",
+        },
+        {
+          dateRange: "Dec 2016 – Jun 2019",
+          location: "Barcelona, Spain",
+          summary:
+            "Built the backend of a retail loyalty app serving millions of customers across Europe, from .NET microservices to automated deployments.",
+        },
       ],
     },
     {
       company: "CADTECH (CT Solutions Group)",
       title: "Consultant",
-      dateRange: "Nov 2015 - Oct 2016",
-      location: "Barcelona, Spain",
-      bullets: [
-        "Technical consulting and software development for engineering clients.",
+      roles: [
+        {
+          dateRange: "Nov 2015 – Oct 2016",
+          location: "Barcelona, Spain",
+          summary: "Advised engineering clients and developed software for them.",
+        },
       ],
     },
   ],
@@ -164,13 +157,13 @@ export const siteConfig = {
   certificationsUrl: "https://www.credly.com/users/drdonoso",
   certifications: [
     {
-      name: "Microsoft Certified: Azure AI Fundamentals",
+      name: "Azure AI Fundamentals",
       issuer: "Microsoft",
       code: "AI-900",
       date: "Sep 2024",
     },
     {
-      name: "Microsoft Certified: Azure Fundamentals",
+      name: "Azure Fundamentals",
       issuer: "Microsoft",
       code: "AZ-900",
       date: "Sep 2024",
@@ -182,13 +175,13 @@ export const siteConfig = {
       date: "May 2024",
     },
     {
-      name: "Microsoft Certified: DevOps Engineer Expert",
+      name: "DevOps Engineer Expert",
       issuer: "Microsoft",
       code: "AZ-400",
       date: "Apr 2023",
     },
     {
-      name: "Microsoft Certified: Azure Developer Associate",
+      name: "Azure Developer Associate",
       issuer: "Microsoft",
       code: "AZ-204",
       date: "Apr 2022",
@@ -197,16 +190,23 @@ export const siteConfig = {
   education: [
     {
       school: "Salesians Sarrià",
-      degree: "Higher Technician in Web Application Development (DAW)",
-      dateRange: "2016 - 2017",
-      achievements: [],
-    },
-    {
-      school: "Salesians Sarrià",
-      degree:
-        "Higher Technician in Multiplatform Application Development (DAM)",
-      dateRange: "2014 - 2016",
-      achievements: [],
+      degrees: [
+        {
+          name: "Higher Technician in Web Application Development (DAW)",
+          dateRange: "2016 – 2017",
+        },
+        {
+          name: "Higher Technician in Multiplatform Application Development (DAM)",
+          dateRange: "2014 – 2016",
+        },
+      ],
     },
   ],
 };
+
+export const hasContact = Boolean(siteConfig.contact && siteConfig.social.email);
+export const hasExperience = [
+  siteConfig.experience,
+  siteConfig.education,
+  siteConfig.certifications,
+].some((items) => items.length > 0);

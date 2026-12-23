@@ -1,131 +1,163 @@
 ---
 import { siteConfig } from "../config";
-const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
+import Arrow from "./Arrow.astro";
 ---
 
-{
-  hasProjects && (
-    <section id="projects" class="p-8 sm:p-12 md:p-16 lg:p-24">
-      <div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-16 lg:gap-y-10 items-start">
-          <div class="lg:col-span-12">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900 dark:text-gray-100">
-              Projects
-            </h2>
-            <div
-              class="w-[75px] h-[5px] mt-2 rounded-full accent-bg"
-            />
-          </div>
-
-          <div class="lg:col-span-8 lg:col-start-5">
-            <div class="space-y-8">
-              {siteConfig.projects.map((project, index) => {
-                return (
-                  <div class="group relative">
-                    <div
-                      class={`relative p-4 sm:p-6 md:p-8 bg-gray-50 dark:bg-[#131C2E] rounded-xl sm:rounded-2xl border border-gray-200 dark:border-gray-800 transition-all duration-300 ${
-                        project.link
-                          ? "hover:bg-white dark:hover:bg-[#1A2438] hover:shadow-xl hover:border-gray-300 dark:hover:border-gray-700 hover:-translate-y-1"
-                          : ""
-                      }`}
-                    >
-                      {project.link && (
-                        <div
-                          aria-hidden="true"
-                          class="absolute top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center bg-gray-900 dark:bg-gray-100 rounded-full text-white dark:text-gray-900 transition-all duration-300 group-hover:bg-gray-700 dark:group-hover:bg-white"
-                        >
-                          <svg
-                            class="w-4 h-4 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M7 17L17 7M17 7H7M17 7V17"
-                            />
-                          </svg>
-                        </div>
-                      )}
-
-                      <div class="space-y-4">
-                        <div>
-                          <span
-                            class="text-sm font-mono accent-text"
-                          >
-                            0{index + 1}
-                          </span>
-                          {/* Stretched link: its ::after covers the whole card, so
-                              the card stays clickable while the demo link below
-                              sits on top of it. */}
-                          <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mt-1">
-                            {project.link ? (
-                              <a
-                                href={project.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="after:absolute after:inset-0 after:rounded-xl sm:after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[color:var(--accent-text)]"
-                              >
-                                {project.name}
-                              </a>
-                            ) : (
-                              project.name
-                            )}
-                          </h3>
-                        </div>
-
-                        <p
-                          class={`font-sans text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed ${project.link ? "pr-12 sm:pr-14 md:pr-16" : ""}`}
-                        >
-                          {project.description}
-                        </p>
-
-                        {project.skills && project.skills.length > 0 && (
-                          <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-2">
-                            {project.skills.map((skill) => (
-                              <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 ring-1 ring-inset ring-gray-200 dark:ring-gray-700">
-                                {skill}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-
-                        {project.demo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="relative z-10 flex w-fit items-center gap-1.5 text-sm sm:text-base font-semibold underline decoration-transparent hover:decoration-current underline-offset-4 transition-colors duration-300 accent-text"
-                          >
-                            Live demo
-                            <span class="sr-only">of {project.name}</span>
-                            <svg
-                              class="w-4 h-4"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="2"
-                              viewBox="0 0 24 24"
-                              aria-hidden="true"
-                            >
-                              <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M7 17L17 7M17 7H7M17 7V17"
-                              />
-                            </svg>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+{siteConfig.projects.length > 0 && (
+  <section id="projects" aria-labelledby="projects-heading" class="scroll-mt-4 pb-12 desktop:pb-18">
+    <h2 id="projects-heading" class="sr-only">Projects</h2>
+    <div class="projects grid gap-5">
+      {siteConfig.projects.map((project, index) => (
+        <article class:list={["project", { featured: project.featured }]}>
+          <div class="description flex flex-col items-start">
+            {project.featured && <p class="eyebrow mb-2">Featured project</p>}
+            <h3>{project.name}</h3>
+            <p class="mt-3 leading-snug text-copy">{project.description}</p>
+            {project.demoNote && (
+              <p
+                id={`demo-note-${index}`}
+                class:list={["mt-2 text-sm text-muted", { "order-last": project.featured }]}
+              >
+                {project.demoNote}
+              </p>
+            )}
+            <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-[0.9375rem]">
+              {project.demo && (
+                <a
+                  class="button primary"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby={project.demoNote ? `demo-note-${index}` : undefined}
+                >
+                  Live demo <span class="sr-only">of {project.name}</span>
+                  <Arrow />
+                </a>
+              )}
+              {project.link && (
+                <a class="button" href={project.link} target="_blank" rel="noopener noreferrer">
+                  {project.demo ? "GitHub" : "View setup on GitHub"}
+                  <span class="sr-only">for {project.name}</span>
+                  <Arrow />
+                </a>
+              )}
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  )
-}
+          <div class="preview">
+            <a
+              href={`/projects/${project.preview}-full.webp`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block cursor-zoom-in overflow-hidden rounded-xl ring-1 ring-ink/15 hover:ring-2 hover:ring-(--accent-text)"
+              title={`View full ${project.name} screenshot`}
+            >
+              <span class="sr-only">View full {project.name} screenshot in a new tab: </span>
+              <img
+                src={`/projects/${project.preview}.webp`}
+                alt={project.previewAlt}
+                width={project.featured ? 480 : 640}
+                height={project.featured ? 360 : 300}
+                loading={project.featured ? "eager" : "lazy"}
+                decoding="async"
+                class="w-full object-contain"
+              />
+            </a>
+            <p class="mt-3 text-center font-mono text-xs font-medium text-muted">
+              {project.skills.join(" · ")}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .project {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 5.6vw, 1.75rem);
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+
+  .featured {
+    --accent-text: #ffbd45;
+    --color-ink: #fff;
+    --color-copy: #d2dceb;
+    --color-muted: #b6c6da;
+    --color-paper: #101e30;
+    background: var(--color-feature);
+    color: var(--color-ink);
+    border-color: transparent;
+  }
+
+  .featured h3 {
+    font-size: clamp(2.125rem, 2.8vw, 2.625rem);
+  }
+
+  .featured .description {
+    font-size: 1.0625rem;
+  }
+
+  .featured .primary {
+    padding-inline: 1rem;
+  }
+
+  .preview img {
+    aspect-ratio: 640 / 300;
+  }
+
+  .featured img {
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (min-width: 40rem) {
+    .project {
+      grid-template-columns: 1.15fr 1fr;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .projects {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .project {
+      grid-column: 1 / -1;
+    }
+
+    .featured {
+      grid-column: span 3;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr auto;
+      align-items: stretch;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .featured {
+      grid-template-columns: minmax(14.25rem, 1.15fr) 1fr;
+      grid-template-rows: auto;
+      gap: 1.125rem;
+    }
+
+    .featured .preview {
+      align-self: center;
+    }
+
+    .project:not(.featured) {
+      grid-column: span 2;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      align-items: stretch;
+      padding: 1.5rem;
+    }
+
+    .project:not(.featured) .preview {
+      grid-row: 1;
+    }
+  }
+</style>

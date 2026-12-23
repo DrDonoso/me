@@ -1,66 +1,32 @@
 ---
-import { siteConfig } from "../config";
+import { hasContact, siteConfig } from "../config";
 import { SOCIAL_ICONS } from "../socialIcons";
 
 interface Props {
-  containerClass?: string;
-  linkClass?: string;
-  iconClass?: string;
+  group: "contact" | "footer";
 }
 
-const {
-  containerClass = "flex flex-wrap gap-x-6 gap-y-3",
-  linkClass = "transition-colors duration-300 hover-accent",
-  iconClass = "h-6 w-6",
-} = Astro.props;
-
-// Display order. Any key missing from siteConfig.social is skipped.
-const ORDER = [
-  "email",
-  "linkedin",
-  "github",
-  "twitter",
-  "credly",
-  "telegram",
-  "kofi",
-  "untappd",
-];
-
-const social = (siteConfig.social ?? {}) as Record<string, string | undefined>;
-
-const links = ORDER.filter((key) => social[key] && SOCIAL_ICONS[key]).map(
-  (key) => ({
-    key,
-    ...SOCIAL_ICONS[key],
-    href: key === "email" ? `mailto:${social[key]}` : (social[key] as string),
-    external: key !== "email",
-  })
-);
+const { group } = Astro.props;
+const links = Object.entries(siteConfig.social).filter(([key, url]) => {
+  if (!url || !SOCIAL_ICONS[key] || (hasContact && key === "email")) return false;
+  if (key === "credly" && siteConfig.certifications.length && url === siteConfig.certificationsUrl) return false;
+  const primary = hasContact && (key === "linkedin" || key === "github");
+  return group === (primary ? "contact" : "footer");
+});
 ---
 
-<div class={containerClass}>
-  {
-    links.map((link) => (
-      <a
-        href={link.href}
-        aria-label={link.label}
-        title={link.label}
-        class={linkClass}
-        target={link.external ? "_blank" : undefined}
-        rel={link.external ? "noopener noreferrer" : undefined}
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox={link.viewBox}
-          fill="currentColor"
-          aria-hidden="true"
-          class={iconClass}
-        >
-          {link.paths.map((d) => (
-            <path d={d} />
-          ))}
-        </svg>
-      </a>
-    ))
-  }
+<div class="flex flex-wrap items-center gap-x-6">
+  {links.map(([key, href]) => (
+    <a
+      class="button"
+      href={key === "email" ? `mailto:${href}` : href}
+      target={key === "email" ? undefined : "_blank"}
+      rel={key === "email" ? undefined : "noopener noreferrer"}
+    >
+      <svg width="18" height="18" viewBox={SOCIAL_ICONS[key].viewBox} fill="currentColor" aria-hidden="true">
+        {SOCIAL_ICONS[key].paths.map((d) => <path d={d} />)}
+      </svg>
+      {SOCIAL_ICONS[key].label}
+    </a>
+  ))}
 </div>

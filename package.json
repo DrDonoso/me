@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "og": "node scripts/generate-og.mjs",
+    "refresh-previews": "node scripts/refresh-previews.mjs",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
   "private": true,
   "license": "MIT",
   "devDependencies": {
+    "sharp": "^0.34.5",
     "wrangler": "^4.112.0"
   }
 }
